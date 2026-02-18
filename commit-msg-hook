@@ -1,0 +1,36 @@
+#!/bin/bash
+# Git commit-msg hook for automatic Goose AI attribution
+# 
+# Installation:
+#   cp commit-msg-hook .git/hooks/commit-msg
+#   chmod +x .git/hooks/commit-msg
+#
+# Or for global installation:
+#   mkdir -p ~/.git_template/hooks
+#   cp commit-msg-hook ~/.git_template/hooks/commit-msg
+#   chmod +x ~/.git_template/hooks/commit-msg
+#   git config --global init.templateDir ~/.git_template
+
+# Check if this is a Goose AI session
+if [ "$GOOSE_AI_ASSISTANT" = "true" ] || [ "$AI_ASSISTANT_NAME" = "Goose" ]; then
+    # Check if attribution is already present
+    if ! grep -q "Co-authored-by: Goose" "$1"; then
+        echo "🤖 Auto-adding Goose AI attribution..."
+        
+        # Add Goose attribution to commit message
+        echo "" >> "$1"
+        echo "Co-authored-by: Goose <goose@block.xyz>" >> "$1"
+        echo "Ai-assisted: true" >> "$1"
+        
+        echo "✅ Goose attribution added automatically"
+    fi
+fi
+
+# Optional: Check for other AI indicators
+# Uncomment these lines if you want to detect AI usage in commit messages
+# if grep -qi "ai\|artificial intelligence\|machine learning\|goose\|claude\|gpt" "$1"; then
+#     if ! grep -q "Ai-assisted: true" "$1"; then
+#         echo "" >> "$1"
+#         echo "Ai-assisted: true" >> "$1"
+#     fi
+# fi
