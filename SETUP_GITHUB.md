@@ -12,7 +12,7 @@
 2. **Push this repository:**
    ```bash
    cd ~/Development/goose-attribution-setup
-   git remote add origin https://github.com/squareup/goose-attribution-setup.git
+   git remote add origin https://github.com/richad03/goose-attribution-setup.git
    git branch -M main
    git push -u origin main
    ```
@@ -28,7 +28,7 @@ Hey team! I've created a simple setup for proper AI attribution when using Goose
 
 **🚀 One-command setup:**
 ```
-curl -fsSL https://raw.githubusercontent.com/squareup/goose-attribution-setup/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/richad03/goose-attribution-setup/main/setup.sh | bash
 ```
 
 **📖 What it does:**
@@ -36,7 +36,7 @@ curl -fsSL https://raw.githubusercontent.com/squareup/goose-attribution-setup/ma
 • Sets environment variables for aittributor pilot detection
 • Automatically includes `Co-authored-by: Goose <goose@block.xyz>` and `Ai-assisted: true`
 
-**📚 Full docs:** https://github.com/squareup/goose-attribution-setup
+**📚 Full docs:** https://github.com/richad03/goose-attribution-setup
 
 **🔍 Quick test after setup:**
 ```
@@ -54,7 +54,7 @@ If you have an internal tools repository:
 
 ```bash
 # Add as a submodule
-git submodule add https://github.com/squareup/goose-attribution-setup.git tools/goose-attribution
+git submodule add https://github.com/richad03/goose-attribution-setup.git tools/goose-attribution
 
 # Or copy the setup script
 cp setup.sh /path/to/internal/tools/goose-setup.sh
@@ -68,7 +68,7 @@ Add this to your team's onboarding docs:
 
 When working with Goose AI assistant, set up proper attribution:
 
-1. Run: `curl -fsSL https://github.com/squareup/goose-attribution-setup/setup.sh | bash`
+1. Run: `curl -fsSL https://github.com/richad03/goose-attribution-setup/setup.sh | bash`
 2. Use: `gc-goose "your commit message"` instead of `git commit -m`
 3. Verify: `echo $GOOSE_AI_ASSISTANT` should output `true`
 
